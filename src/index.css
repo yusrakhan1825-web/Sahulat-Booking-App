@@ -244,3 +244,21 @@ html, body {
   font-weight: 700;
   margin: 10px 0 14px 0;
 }
+.auth-page { display: flex; justify-content: center; padding: 60px 20px; }
+.auth-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 32px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
+.auth-card h2 { font-size: 22px; margin-bottom: 4px; }
+.auth-card input, .auth-card select { padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 14px; }
+.error-msg { color: #B91C1C; font-size: 13px; }
+.info-msg { color: #047857; font-size: 13px; }
+.auth-switch { font-size: 13px; color: #475569; text-align: center; }
+.auth-switch a { color: #059669; font-weight: 600; }
+.page-msg { padding: 40px 48px; color: #475569; }
+.dash-list { display: grid; gap: 14px; max-width: 640px; }
+.dash-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+.dash-actions { display: flex; gap: 10px; margin-top: 8px; }
+.badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-pending { background: #FEF3C7; color: #92400E; }
+.badge-approved { background: #D1FAE5; color: #065F46; }
+.badge-rejected { background: #FEE2E2; color: #991B1B; }
+.area-search { padding: 10px 14px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 14px; width: 100%; max-width: 320px; margin-bottom: 18px; }
+.card-meta { font-size: 13px; color: #475569; }

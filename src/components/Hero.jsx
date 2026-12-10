@@ -14,7 +14,7 @@ function Hero({ selectedCategory, setSelectedCategory }) {
   return (
     <div className="hero-wrapper">
       <div className="hero-box">
-        {/* Background Motion Video */}
+        {/* Background Motion Video
         <video
           className="hero-video"
           src={heroVideo}
@@ -22,7 +22,7 @@ function Hero({ selectedCategory, setSelectedCategory }) {
           loop
           muted
           playsInline
-        />
+        /> */}
 
         <div className="hero-left">
           <h1>Everyday household services, solved. Book in Karachi.</h1>

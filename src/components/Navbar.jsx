@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
+import { useAuth } from '../context/AuthContext';
 
-function Navbar({ user, onLogout }) {
+function Navbar() {
+  const { profile: user, signOut: onLogout } = useAuth();
   return (
     <nav className="navbar">
       <div className="nav-left">

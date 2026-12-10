@@ -1,53 +1,30 @@
-import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import ProviderCard from './components/ProviderCard';
-import heroImg from './assets/hero.png';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import CustomerDashboard from './pages/CustomerDashboard';
+import ProviderDashboard from './pages/ProviderDashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import RoleRedirect from './components/RoleRedirect';
+import ProtectedRoute from './components/ProtectedRoute';
+import { AuthProvider } from './context/AuthContext';
 
 function App() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  // Temporary preview data (Agle step mein Supabase se aayega)
-  const demoProviders = [
-    { id: 1, full_name: 'Imran Ali', service_category: 'Electrician', area: 'Gulshan-e-Iqbal, Karachi', hourly_rate: 1200, rating: 4.9, image: heroImg },
-    { id: 2, full_name: 'Kamran Khan', service_category: 'Plumber', area: 'DHA Phase 6, Karachi', hourly_rate: 1000, rating: 4.8, image: heroImg },
-    { id: 3, full_name: 'Sara Ahmed', service_category: 'Home Nurse', area: 'North Nazimabad, Karachi', hourly_rate: 1500, rating: 5.0, image: heroImg },
-    { id: 4, full_name: 'Bilal Raza', service_category: 'Tutoring', area: 'PECHS, Karachi', hourly_rate: 800, rating: 4.7, image: heroImg },
-  ];
-
-  const filteredProviders = selectedCategory === 'All'
-    ? demoProviders
-    : demoProviders.filter((p) => p.service_category === selectedCategory);
-
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <div>
-              <Hero
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-              />
-              <div className="section-container">
-                <h2 className="section-title">Top-Rated Local Service Providers</h2>
-                <div className="cards-grid">
-                  {filteredProviders.map((provider) => (
-                    <ProviderCard
-                      key={provider.id}
-                      provider={provider}
-                      onBook={(p) => alert(`Booking selected for ${p.full_name} — Ab hum Supabase Auth + Modal lagayenge!`)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          }
-        />
-      </Routes>
+      <AuthProvider>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/dashboard" element={<RoleRedirect />} />
+          <Route path="/customer" element={<ProtectedRoute role="customer"><CustomerDashboard /></ProtectedRoute>} />
+          <Route path="/provider" element={<ProtectedRoute role="provider"><ProviderDashboard /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }
